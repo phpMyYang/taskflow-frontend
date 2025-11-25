@@ -1,0 +1,635 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* --- YOUR NEW COLOR PALETTE --- */
+  --brand-primary: #FF6D1F;       /* Vibrant Orange */
+  --brand-hover: #e65c15;         /* Slightly Darker Orange */
+  --bg-light: #FAF3E1;            /* Light Cream */
+  --bg-accent: #F5E7C6;           /* Darker Cream */
+  --text-main: #222222;           /* Almost Black */
+  --text-muted: #6c757d;          /* Standard Muted Grey */
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light); /* Updated Background */
+  color: var(--text-muted);
+}
+
+h1, h2, h3, h4, h5, h6, .fw-bold {
+  color: var(--text-main); /* Updated Headings */
+}
+
+/* --- Buttons (Replaced Green with Orange) --- */
+.btn-success-custom {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--white);
+  font-weight: 600;
+  padding: 10px;
+  transition: all 0.3s;
+}
+
+.btn-success-custom:hover, 
+.btn-success-custom:focus, 
+.btn-success-custom:active {
+  background-color: var(--brand-hover) !important;
+  border-color: var(--brand-hover) !important;
+  color: var(--white) !important;
+}
+
+.btn-success-custom:disabled {
+  background-color: #fab693; /* Lighter Orange for disabled state */
+  border-color: #fab693;
+}
+
+/* --- Google Button --- */
+.btn-google {
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  color: var(--text-main);
+  font-weight: 500;
+  padding: 10px;
+  transition: 0.2s;
+}
+
+.btn-google:hover {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+/* --- Links --- */
+a {
+  color: var(--brand-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--brand-hover);
+  text-decoration: underline;
+}
+
+.hover-green:hover {
+    color: var(--brand-primary) !important;
+}
+
+/* --- Form Inputs --- */
+.form-control {
+  background-color: var(--white);
+  border: 1px solid #ced4da;
+  padding: 12px;
+  border-radius: 6px;
+  color: var(--text-main);
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.25rem rgba(255, 109, 31, 0.25); /* Orange Glow */
+  border-color: var(--brand-primary);
+}
+
+/* --- Password Eye Icon --- */
+.password-wrapper {
+  position: relative;
+}
+
+.password-toggle-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: var(--text-muted);
+  z-index: 10;
+}
+
+.password-toggle-icon:hover {
+  color: var(--brand-primary);
+}
+
+/* --- Checkbox Custom Color --- */
+.form-check-input:checked {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+}
+
+/* --- Auth Layout (Split Screen) --- */
+.auth-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  background: var(--white);
+}
+
+/* LEFT SIDE: Updated with Cream Background */
+.auth-left {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-accent); /* #F5E7C6 */
+  padding: 60px;
+  text-align: center;
+  border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+/* RIGHT SIDE: Form Only */
+.auth-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background-color: var(--white);
+}
+
+/* Hide image on mobile */
+@media (max-width: 768px) {
+  .auth-left {
+    display: none;
+  }
+  .auth-right {
+    padding: 20px;
+    width: 100%;
+  }
+}
+
+/* LOGO STYLES */
+.brand-logo {
+  font-weight: 800;
+  font-size: 1.8rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.brand-logo span {
+    color: var(--text-main); /* Black Text for Logo Name */
+}
+
+/* DESCRIPTION TEXT */
+.auth-description {
+  margin-top: 30px;
+  max-width: 500px;
+}
+
+.auth-description h3 {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 15px;
+}
+
+.auth-description p {
+  color: #555; /* Slightly darker than muted for readability on cream */
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* --- Navbar & Layout --- */
+.navbar-custom {
+  background-color: var(--white);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding: 0.8rem 1.5rem;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+}
+
+.content-wrapper {
+  background-color: var(--bg-light);
+  min-height: calc(100vh - 70px); /* Adjust based on navbar height */
+}
+
+/* --- Search Bar --- */
+.search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.search-input {
+  background-color: var(--bg-light);
+  border: 1px solid transparent;
+  border-radius: 50px; /* Pill shape */
+  padding: 10px 20px 10px 40px; /* Space for icon */
+  width: 100%;
+  transition: all 0.3s;
+}
+
+.search-input:focus {
+  background-color: var(--white);
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(255, 109, 31, 0.1);
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+/* --- User Dropdown & Avatar --- */
+.user-menu-btn {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.user-menu-btn:hover {
+  background-color: var(--bg-light);
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  background-color: var(--brand-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.user-info {
+  text-align: left;
+  line-height: 1.2;
+  display: none; /* Hide on mobile */
+}
+
+@media (min-width: 768px) {
+  .user-info { display: block; }
+}
+
+.user-name { font-weight: 600; color: var(--text-main); font-size: 0.9rem; }
+.user-email { font-size: 0.75rem; color: var(--text-muted); }
+
+/* Dropdown Menu */
+.custom-dropdown {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  width: 220px;
+  padding: 8px 0;
+  z-index: 1000;
+  border: 1px solid #f0f0f0;
+}
+
+.dropdown-item {
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-light);
+  color: var(--brand-primary);
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: #fff5f5;
+  color: #dc3545;
+}
+
+/* --- Modern Cards --- */
+.modern-card {
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 16px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+}
+
+.modern-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  border-color: var(--brand-primary);
+}
+
+.card-icon-bg {
+  width: 50px;
+  height: 50px;
+  background-color: var(--bg-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+/* --- Card Action Menu (3 Dots) --- */
+.card-actions {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+}
+
+.btn-icon-only {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 5px;
+  border-radius: 50%;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon-only:hover {
+  background-color: rgba(0,0,0,0.05);
+  color: var(--brand-primary);
+}
+
+/* Menu Dropdown for Card */
+.card-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  width: 140px;
+  padding: 5px 0;
+  z-index: 20;
+}
+
+.card-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 15px;
+  font-size: 0.85rem;
+  color: var(--text-main);
+}
+
+.card-dropdown button:hover {
+  background-color: var(--bg-light);
+  color: var(--brand-primary);
+}
+
+/* Better Open Button */
+.btn-open-task {
+  background-color: var(--white);
+  border: 1px solid var(--brand-primary);
+  color: var(--brand-primary);
+  font-weight: 600;
+  padding: 6px 15px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.btn-open-task:hover {
+  background-color: var(--brand-primary);
+  color: white;
+}
+
+/* --- Fixed Footer --- */
+.footer-custom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--white);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding: 12px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  z-index: 1000; /* Siguraduhing nasa ibabaw siya */
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+}
+
+/* Magdagdag ng space sa baba ng content para hindi takpan ng footer */
+.content-wrapper {
+  padding-bottom: 80px !important; 
+}
+
+/* --- Kanban Board Modern Styles --- */
+
+/* Container para sa horizontal scrolling ng columns */
+.board-scroll-container {
+  overflow-x: auto;
+  padding-bottom: 20px;
+  /* Custom Scrollbar styling optional */
+}
+
+/* Ang mismong Column (To Do, In Progress...) */
+.board-column {
+  background-color: #FDF8F0; /* Very light cream variation */
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 12px;
+  min-width: 320px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  max-height: 75vh; /* Hanggang dito lang ang taas */
+}
+
+.board-column-header {
+  padding: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.4);
+  border-radius: 12px 12px 0 0;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+/* Area kung saan naka-list ang tasks */
+.task-list-area {
+  padding: 12px;
+  flex-grow: 1;
+  overflow-y: auto; /* Scroll sa loob ng column pag madami */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 50px;
+}
+
+/* Ang Task Card mismo */
+.task-card {
+  background-color: var(--white);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: grab;
+  position: relative;
+}
+
+.task-card:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08); /* Aangat effect */
+  transform: translateY(-3px);
+  border-color: rgba(255, 109, 31, 0.3); /* Slight orange border */
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* Modern "Add Card" Button */
+.btn-add-card {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: 2px dashed #e0e0e0; /* Dashed border */
+  border-radius: 8px;
+  padding: 10px;
+  width: calc(100% - 24px); /* Margin-aware width */
+  margin: 0 12px 12px 12px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-add-card:hover {
+  background-color: var(--white);
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+/* Badge sa count ng tasks */
+.count-badge {
+  background-color: rgba(0,0,0,0.05);
+  color: var(--text-muted);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+/* --- Modern Back Button --- */
+.btn-back-custom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;       /* Fixed width */
+  height: 45px;      /* Fixed height */
+  background-color: var(--white);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 50%; /* Perfect Circle */
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  text-decoration: none; /* Remove underline */
+}
+
+.btn-back-custom:hover {
+  background-color: var(--brand-primary); /* Orange Background */
+  border-color: var(--brand-primary);
+  color: var(--white); /* White Icon */
+  transform: translateX(-3px); /* Slight movement effect */
+  box-shadow: 0 4px 10px rgba(255, 109, 31, 0.3);
+}
+
+/* --- Task Card Styles --- */
+.task-card {
+  position: relative; /* Important for absolute positioning of menu */
+}
+
+/* 3-Dots Menu Button */
+.task-menu-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 2px 6px;
+  border-radius: 4px;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.task-card:hover .task-menu-btn {
+  opacity: 1; /* Show on hover */
+}
+
+.task-menu-btn:hover {
+  background-color: rgba(0,0,0,0.05);
+  color: var(--brand-primary);
+}
+
+/* Dropdown Menu inside Task */
+.task-dropdown {
+  position: absolute;
+  top: 30px;
+  right: 10px;
+  background: white;
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  width: 120px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.task-dropdown button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-dropdown button:hover {
+  background-color: var(--bg-light);
+}
+
+.task-dropdown button.text-danger:hover {
+  background-color: #fff5f5;
+}
+
+/* Date Badge */
+.task-date {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
